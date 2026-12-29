@@ -638,9 +638,9 @@ function needsBox(list){const n=callCount();
  const more=list.length-1+(n?1:0);
  return `<div class="deal needs"><small>NEEDS YOU NOW</small><h2>${URGKEY}</h2><button class="go" onclick="openSheet()">Decide</button>${more?`<small>${more} more after this</small>`:''}</div>`+(SHEET?`<div id="sheet" onclick="if(event.target==this)closeSheet()"><div class="box" role="dialog" aria-modal="true">${list[0]}<button onclick="closeSheet()">Not yet</button></div></div>`:'')}
 // ---- light and dark
-const isDark=()=>{let v=null;try{v=localStorage.getItem('gm-theme')}catch(e){}return v?v=='dark':!!globalThis.matchMedia?.('(prefers-color-scheme: dark)').matches};
+const isDark=()=>{let v=null;try{v=localStorage.getItem('gm-theme')}catch(e){}const h=document.documentElement?.getAttribute?.('data-theme');return v?v=='dark':h?h=='dark':!!globalThis.matchMedia?.('(prefers-color-scheme: dark)').matches};
 let DARK=isDark();
-function themeButton(){document.documentElement?.classList?.toggle('dark',DARK);const b=document.getElementById('theme');if(b){b.textContent=DARK?'☀️ Light':'🌙 Dark';b.setAttribute?.('aria-label',DARK?'Switch to light mode':'Switch to dark mode')}}
+function themeButton(){document.documentElement?.classList?.toggle('dark',DARK);document.documentElement?.setAttribute?.('data-theme',DARK?'dark':'light');const b=document.getElementById('theme');if(b){b.textContent=DARK?'☀️ Light':'🌙 Dark';b.setAttribute?.('aria-label',DARK?'Switch to light mode':'Switch to dark mode')}}
 function toggleTheme(){DARK=!DARK;try{localStorage.setItem('gm-theme',DARK?'dark':'light')}catch(e){}themeButton()}
 // ---- pop-up messages, with undo
 let TOASTT=null;
